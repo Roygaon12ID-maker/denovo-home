@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Novo — Italian Craft. Global Vision.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brown-deep:   #1A0F0A;
+  --brown-rich:   #2D1810;
+  --brown-mid:    #4A2C1A;
+  --brown-warm:   #6B3F25;
+  --brown-light:  #8B5E3C;
+  --gold:         #C4965A;
+  --gold-light:   #D4AA72;
+  --cream:        #F2EDE4;
+  --cream-soft:   #EDE6D8;
+  --cream-warm:   #E5DAC8;
+  --text-muted:   #9E8872;
+  --text-faint:   #7A6655;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans:  'Jost', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--brown-deep);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ─── LOGO COMPONENT ─── */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  text-decoration: none;
+}
+.logo-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--cream);
+  line-height: 1;
+  transition: color 0.3s;
+}
+.logo-rule {
+  width: 100%;
+  height: 0.5px;
+  background: var(--gold);
+  margin: 5px 0 4px;
+  transition: background 0.3s;
+}
+.logo-sub {
+  font-family: var(--sans);
+  font-size: 7px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1;
+  transition: color 0.3s;
+}
+/* Scrolled logo variant */
+nav.scrolled .logo-name { color: var(--brown-deep); }
+nav.scrolled .logo-sub  { color: var(--brown-warm); }
+nav.scrolled .logo-rule { background: var(--brown-warm); }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32px 64px;
+  transition: background 0.5s, padding 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(242,237,228,0.96);
+  backdrop-filter: blur(12px);
+  padding: 20px 64px;
+  box-shadow: 0 1px 0 rgba(74,44,26,0.12);
+}
+.nav-links { display: flex; gap: 44px; align-items: center; }
+.nav-links a {
+  font-size: 10px; font-weight: 300; letter-spacing: 2.5px;
+  text-transform: uppercase; text-decoration: none;
+  color: rgba(242,237,228,0.55);
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--cream); }
+nav.scrolled .nav-links a { color: var(--text-faint); }
+nav.scrolled .nav-links a:hover { color: var(--brown-deep); }
+.nav-cta {
+  padding: 11px 28px;
+  border: 0.5px solid var(--gold) !important;
+  color: var(--gold) !important;
+  transition: all 0.3s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--brown-deep) !important; }
+nav.scrolled .nav-cta { border-color: var(--brown-mid) !important; color: var(--brown-mid) !important; }
+nav.scrolled .nav-cta:hover { background: var(--brown-mid) !important; color: var(--cream) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.hero-left {
+  background: var(--brown-rich);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 140px 64px 80px;
+  position: relative;
+  z-index: 2;
+}
+.hero-left::after {
+  content: '';
+  position: absolute;
+  right: -1px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right-img {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right, var(--brown-rich) 0%, transparent 30%),
+    linear-gradient(135deg, #3D2010 0%, #1A0A05 50%, #2D1508 100%);
+}
+/* Layered dark texture to simulate depth */
+.hero-right-img::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(100,55,25,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 80%, rgba(196,150,90,0.08) 0%, transparent 50%);
+}
+.hero-right-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  opacity: 0.06;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 3px, rgba(196,150,90,0.4) 3px, rgba(196,150,90,0.4) 4px),
+    repeating-linear-gradient(90deg, transparent 0px, transparent 60px, rgba(196,150,90,0.15) 60px, rgba(196,150,90,0.15) 61px);
+}
+/* Actual photos shown as positioned elements */
+.hero-photos {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+  opacity: 0.75;
+}
+.hero-photo {
+  overflow: hidden;
+  position: relative;
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.hero-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--brown-rich) 0%, rgba(26,15,10,0.3) 40%, rgba(26,15,10,0.1) 100%);
+}
+.hero-eyebrow {
+  font-size: 9px; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 28px;
+  opacity: 0; animation: fadeUp 1s ease forwards 0.4s;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(52px, 5.5vw, 82px);
+  font-weight: 300; line-height: 1.03;
+  color: var(--cream);
+  margin-bottom: 32px;
+  opacity: 0; animation: fadeUp 1s ease forwards 0.6s;
+}
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-sub {
+  font-size: 13.5px; line-height: 1.9; font-weight: 300;
+  color: rgba(242,237,228,0.5);
+  max-width: 400px; margin-bottom: 52px;
+  letter-spacing: 0.2px;
+  opacity: 0; animation: fadeUp 1s ease forwards 0.8s;
+}
+.hero-actions {
+  display: flex; align-items: center; gap: 32px;
+  opacity: 0; animation: fadeUp 1s ease forwards 1s;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--gold);
+  color: var(--brown-deep);
+  text-decoration: none;
+  font-size: 10px; font-weight: 400; letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 17px 38px;
+  transition: all 0.35s;
+}
+.btn-primary:hover { background: var(--gold-light); gap: 20px; }
+.btn-ghost {
+  font-size: 10px; font-weight: 300; letter-spacing: 2px;
+  text-transform: uppercase; text-decoration: none;
+  color: rgba(242,237,228,0.4);
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.3s;
+}
+.btn-ghost:hover { color: var(--cream); }
+.hero-counter {
+  position: absolute;
+  bottom: 80px; right: 64px;
+  z-index: 10;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; animation: fadeIn 1s ease forwards 1.6s;
+}
+.hero-counter-line {
+  width: 0.5px; height: 64px;
+  background: rgba(196,150,90,0.2); position: relative; overflow: hidden;
+}
+.hero-counter-line::after {
+  content: ''; position: absolute;
+  width: 100%; height: 30%; background: var(--gold);
+  top: -30%; animation: lineSlide 2.5s ease-in-out infinite 2s;
+}
+.hero-counter span {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(196,150,90,0.4);
+  writing-mode: vertical-rl;
+}
+
+/* ─── INTRO BAND ─── */
+.intro-band {
+  background: var(--brown-mid);
+  padding: 70px 64px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+  border-top: 0.5px solid rgba(196,150,90,0.2);
+  border-bottom: 0.5px solid rgba(196,150,90,0.2);
+}
+.intro-stat {
+  padding: 0 48px;
+  border-left: 0.5px solid rgba(196,150,90,0.2);
+}
+.intro-stat:first-child { border-left: none; padding-left: 0; }
+.intro-stat-num {
+  font-family: var(--serif);
+  font-size: 46px; font-weight: 300;
+  color: var(--gold); line-height: 1; margin-bottom: 8px;
+}
+.intro-stat-label {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: rgba(196,150,90,0.5);
+}
+
+/* ─── WHAT WE DO ─── */
+.what {
+  padding: 130px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 100px;
+  align-items: center;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.what-label {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 22px;
+}
+.what-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.5vw, 52px);
+  font-weight: 300; line-height: 1.15;
+  color: var(--cream); margin-bottom: 0;
+}
+.what-title em { font-style: italic; color: var(--gold-light); }
+.what-rule { width: 36px; height: 0.5px; background: var(--gold); margin: 36px 0; }
+.what-text {
+  font-size: 14.5px; line-height: 1.95; font-weight: 300;
+  color: var(--text-muted); margin-bottom: 22px;
+}
+.what-text strong {
+  color: var(--cream); font-weight: 400;
+}
+
+/* ─── PROCESS ─── */
+.process {
+  padding: 0 64px 130px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.section-top {
+  display: flex; align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 32px;
+  border-bottom: 0.5px solid rgba(196,150,90,0.2);
+  margin-bottom: 0;
+}
+.section-top-label {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold);
+}
+.section-top-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 300; color: var(--cream);
+}
+.process-list { display: flex; flex-direction: column; }
+.process-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  gap: 40px;
+  padding: 32px 0;
+  border-bottom: 0.5px solid rgba(196,150,90,0.1);
+  align-items: start;
+  transition: background 0.3s;
+  cursor: default;
+}
+.process-row:hover { background: rgba(74,44,26,0.2); margin: 0 -20px; padding: 32px 20px; }
+.process-row:last-child { border-bottom: none; }
+.process-num {
+  font-family: var(--serif);
+  font-size: 32px; font-weight: 300;
+  color: rgba(196,150,90,0.3); line-height: 1;
+  padding-top: 3px;
+}
+.process-name {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400;
+  color: var(--cream); line-height: 1.3;
+}
+.process-desc {
+  font-size: 13px; line-height: 1.8;
+  color: var(--text-muted); font-weight: 300;
+}
+
+/* ─── GALLERY ─── */
+.gallery {
+  padding: 0 64px 130px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.gallery-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 32px;
+  border-bottom: 0.5px solid rgba(196,150,90,0.2);
+  margin-bottom: 32px;
+}
+.gallery-note {
+  font-size: 10px; letter-spacing: 1px; color: var(--text-faint);
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-rows: 300px 260px;
+  gap: 4px;
+}
+.g-item {
+  overflow: hidden; position: relative;
+  background: var(--brown-mid);
+}
+.g-item:first-child { grid-row: 1 / 3; }
+.g-item img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  filter: brightness(0.82) saturate(0.9);
+  transition: transform 0.9s ease, filter 0.5s ease;
+}
+.g-item:hover img { transform: scale(1.05); filter: brightness(0.92) saturate(1.05); }
+.g-cap {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(26,15,10,0.7) 0%, transparent 100%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.g-item:hover .g-cap { opacity: 1; }
+.g-cap span {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ─── QUOTE ─── */
+.quote-section {
+  background: var(--brown-rich);
+  border-top: 0.5px solid rgba(196,150,90,0.15);
+  border-bottom: 0.5px solid rgba(196,150,90,0.15);
+  padding: 110px 64px;
+  text-align: center;
+}
+.quote-inner { max-width: 740px; margin: 0 auto; }
+.quote-mark {
+  font-family: var(--serif);
+  font-size: 72px; line-height: 0.5;
+  color: rgba(196,150,90,0.2);
+  display: block; margin-bottom: 32px;
+}
+.quote-text {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 300; font-style: italic;
+  line-height: 1.5; color: var(--cream);
+  margin-bottom: 36px;
+}
+.quote-attr {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── ABOUT ─── */
+.about {
+  padding: 130px 64px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 110px;
+  max-width: 1320px;
+  margin: 0 auto;
+  align-items: start;
+}
+.about-left { position: sticky; top: 120px; }
+.about-label {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 22px;
+}
+.about-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--cream); margin-bottom: 48px;
+}
+.about-title em { font-style: italic; color: var(--gold-light); }
+.founders { display: flex; flex-direction: column; }
+.founder {
+  padding: 18px 0;
+  border-top: 0.5px solid rgba(196,150,90,0.2);
+}
+.founder:last-child { border-bottom: 0.5px solid rgba(196,150,90,0.2); }
+.founder-name {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 400; color: var(--cream);
+  margin-bottom: 4px;
+}
+.founder-role {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.about-right p {
+  font-size: 14.5px; line-height: 1.95; font-weight: 300;
+  color: var(--text-muted); margin-bottom: 26px;
+}
+.about-pull {
+  font-family: var(--serif);
+  font-size: 21px; font-weight: 300; font-style: italic;
+  line-height: 1.5; color: var(--cream);
+  padding: 30px 0; margin: 10px 0;
+  border-top: 0.5px solid rgba(196,150,90,0.2);
+  border-bottom: 0.5px solid rgba(196,150,90,0.2);
+}
+
+/* ─── CTA ─── */
+.cta-section {
+  background: var(--brown-mid);
+  padding: 150px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: 'De Novo';
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--serif);
+  font-size: 240px; font-weight: 300;
+  color: rgba(196,150,90,0.04);
+  white-space: nowrap; pointer-events: none;
+  letter-spacing: 16px;
+}
+.cta-inner { position: relative; z-index: 1; }
+.cta-label {
+  font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 28px;
+}
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--cream); margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: var(--gold-light); }
+.cta-sub {
+  font-size: 14px; line-height: 1.8; font-weight: 300;
+  color: rgba(196,150,90,0.5);
+  max-width: 460px; margin: 0 auto 56px;
+}
+.btn-cta {
+  display: inline-flex; align-items: center; gap: 16px;
+  border: 0.5px solid var(--gold);
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 10px; font-weight: 300; letter-spacing: 3.5px;
+  text-transform: uppercase;
+  padding: 20px 56px;
+  transition: all 0.35s;
+}
+.btn-cta:hover { background: var(--gold); color: var(--brown-deep); gap: 24px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--brown-deep);
+  padding: 56px 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 0.5px solid rgba(196,150,90,0.12);
+}
+.footer-logo { display: flex; flex-direction: column; gap: 0; }
+.footer-logo-name {
+  font-family: var(--serif);
+  font-size: 16px; font-weight: 400; letter-spacing: 1px;
+  color: rgba(242,237,228,0.35); line-height: 1;
+}
+.footer-logo-rule {
+  width: 100%; height: 0.5px;
+  background: rgba(196,150,90,0.3); margin: 5px 0 4px;
+}
+.footer-logo-sub {
+  font-size: 6px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(196,150,90,0.3);
+}
+.footer-copy {
+  font-size: 11px; color: rgba(196,150,90,0.2); letter-spacing: 0.3px;
+}
+
+/* ─── ANIMS ─── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  to { opacity:1; }
+}
+@keyframes lineSlide {
+  0%   { top:-30%; }
+  100% { top:130%; }
+}
+.reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reveal.on { opacity:1; transform:none; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav, nav.scrolled { padding: 20px 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns:1fr; min-height:100svh; }
+  .hero-right { display:none; }
+  .hero-left { padding:120px 24px 70px; }
+  .intro-band { grid-template-columns:1fr 1fr; gap:32px; padding:56px 24px; }
+  .intro-stat { border-left:none; border-top:0.5px solid rgba(196,150,90,0.2); padding:20px 0 0; }
+  .intro-stat:nth-child(-n+2){ border-top:none; }
+  .what { grid-template-columns:1fr; padding:80px 24px; gap:40px; }
+  .process, .gallery, .about { padding-left:24px; padding-right:24px; }
+  .process-row { grid-template-columns:50px 1fr; }
+  .process-row .process-desc { display:none; }
+  .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .g-item:first-child { grid-row:auto; grid-column:1/3; height:240px; }
+  .about { grid-template-columns:1fr; gap:48px; }
+  .about-left { position:static; }
+  .cta-section { padding:100px 24px; }
+  footer { flex-direction:column; gap:18px; text-align:center; padding:40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    <span class="logo-name">De Novo</span>
+    <div class="logo-rule"></div>
+    <span class="logo-sub">Atelier</span>
+  </a>
+  <div class="nav-links">
+    <a href="#process">Our Process</a>
+    <a href="#work">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-cta">Book a Consultation</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Italian Craft &nbsp;·&nbsp; Global Vision</p>
+    <h1 class="hero-title">
+      Your vision,<br>
+      <em>flawlessly</em><br>
+      delivered.
+    </h1>
+    <p class="hero-sub">
+      From the first blueprint to the final white-glove handover — De Novo manages the complete luxury home design process so nothing is left to chance.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book a Consultation →</a>
+      <a href="#process" class="btn-ghost">Our Process ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-img"></div>
+    <div class="hero-photos">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=85" alt="Luxury interior warm wood and leather">
+        <div class="hero-photo-overlay"></div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900&q=85" alt="Elegant living room with fireplace">
+        <div class="hero-photo-overlay"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-counter">
+    <div class="hero-counter-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="intro-band">
+  <div class="intro-stat reveal">
+    <div class="intro-stat-num">20+</div>
+    <div class="intro-stat-label">Years of Expertise</div>
+  </div>
+  <div class="intro-stat reveal">
+    <div class="intro-stat-num">7</div>
+    <div class="intro-stat-label">Phase Methodology</div>
+  </div>
+  <div class="intro-stat reveal">
+    <div class="intro-stat-num">Italian</div>
+    <div class="intro-stat-label">Manufacturer Network</div>
+  </div>
+  <div class="intro-stat reveal">
+    <div class="intro-stat-num">100%</div>
+    <div class="intro-stat-label">Accountability</div>
+  </div>
+</div>
+
+<!-- WHAT WE DO -->
+<section class="what">
+  <div class="reveal">
+    <p class="what-label">What We Do</p>
+    <h2 class="what-title">
+      We don't just<br>
+      <em>style</em> homes.<br>
+      We deliver them.
+    </h2>
+  </div>
+  <div class="reveal">
+    <div class="what-rule"></div>
+    <p class="what-text">
+      Most luxury design firms handle aesthetics. De Novo handles <strong>everything</strong> — from reading the architectural blueprints to coordinating Italian manufacturers, supervising on-site installation, and delivering a completed home that matches the original vision exactly.
+    </p>
+    <p class="what-text">
+      One team. Full accountability. <strong>Zero compromises.</strong>
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-top reveal">
+    <span class="section-top-label">How We Work</span>
+    <h2 class="section-top-title">The 7-Phase Methodology</h2>
+  </div>
+  <div class="process-list">
+    <div class="process-row reveal">
+      <div class="process-num">01</div>
+      <div class="process-name">Needs Assessment &amp; Characterization</div>
+      <div class="process-desc">Blueprint review, space-specific planning, and full material characterization — from the first consultation to a complete project brief.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">02</div>
+      <div class="process-name">Proposal &amp; Budgeting</div>
+      <div class="process-desc">Detailed design concept, itemized quote per space, and curated material alternatives presented with full transparency.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">03</div>
+      <div class="process-name">Detailed Design &amp; Planning</div>
+      <div class="process-desc">Precise technical execution design, supplier coordination, and physical material sampling across every discipline.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">04</div>
+      <div class="process-name">Technical Drawings &amp; Site Measurements</div>
+      <div class="process-desc">On-site verification, contractor reporting for HVAC, electrical, plumbing and all infrastructure adjustments.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">05</div>
+      <div class="process-name">Production &amp; Quality Control</div>
+      <div class="process-desc">Manufacturing with elite Italian suppliers, strict QC at every stage, and bespoke packaging to site-specific standards.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">06</div>
+      <div class="process-name">Delivery &amp; Installation</div>
+      <div class="process-desc">Synchronized installation teams, intelligent item placement throughout the residence, and active on-site supervision.</div>
+    </div>
+    <div class="process-row reveal">
+      <div class="process-num">07</div>
+      <div class="process-name">Final Handover</div>
+      <div class="process-desc">Rigorous walk-through, punch list completion, and official client handover of the finished home — exactly as imagined.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="work">
+  <div class="gallery-top reveal">
+    <div>
+      <p class="what-label" style="margin-bottom:8px;">Our Work</p>
+      <h2 class="section-top-title">One of a Kind Homes</h2>
+    </div>
+    <span class="gallery-note">Italian craft &nbsp;·&nbsp; Global delivery</span>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&q=80" alt="Luxury living room warm tones">
+      <div class="g-cap"><span>Living Space</span></div>
+    </div>
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=600&q=80" alt="Minimalist luxury interior">
+      <div class="g-cap"><span>Master Suite</span></div>
+    </div>
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=80" alt="Elegant Italian design">
+      <div class="g-cap"><span>Private Villa</span></div>
+    </div>
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80" alt="Bespoke carpentry">
+      <div class="g-cap"><span>Bespoke Carpentry</span></div>
+    </div>
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Luxury kitchen">
+      <div class="g-cap"><span>Kitchen Atelier</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-inner reveal">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">
+      We bridge the gap between architectural blueprints and a fully realized luxury lifestyle — through precision, Italian craft, and absolute accountability.
+    </p>
+    <p class="quote-attr">Ron Yakar &nbsp;·&nbsp; Founder, De Novo</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <p class="about-label">About De Novo</p>
+    <h2 class="about-title">
+      Italian craft.<br>
+      <em>Global</em> vision.
+    </h2>
+    <div class="founders">
+      <div class="founder">
+        <div class="founder-name">Ron Yakar</div>
+        <div class="founder-role">Founder &amp; Managing Director</div>
+      </div>
+      <div class="founder">
+        <div class="founder-name">Cristian Frighetto</div>
+        <div class="founder-role">Co-Founder &amp; Master Craftsman</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <p>
+      De Novo was founded on a single conviction: that the gap between a luxury design vision and its physical reality should be zero. Too often, exceptional design is compromised by fragmented execution — too many suppliers, too little coordination, mistakes discovered too late.
+    </p>
+    <div class="about-pull">
+      Our advantage lies in bridging architectural vision and flawless execution under one roof.
+    </div>
+    <p>
+      Cristian Frighetto brings over 20 years as a second-generation expert in bespoke carpentry and high-end home styling, with deep relationships across Italy's premier manufacturers and showrooms in Italy and Europe. Every project benefits from direct access to the source.
+    </p>
+    <p>
+      From custom-made carpentry to loose furniture, outdoor collections, rugs, lighting, and accessories — each discipline is led by a dedicated expert team. We manage the entire process so the client experiences only one thing: the finished home, exactly as imagined.
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <p class="cta-label">Start Your Project</p>
+    <h2 class="cta-title">
+      Ready to build your<br>
+      <em>one of a kind</em> home?
+    </h2>
+    <p class="cta-sub">
+      Book a consultation and let's discuss your vision.<br>
+      No obligation — just an honest conversation about what's possible.
+    </p>
+    <a href="mailto:hello@denovo-home.com" class="btn-cta">
+      Book a Consultation →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <span class="footer-logo-name">De Novo</span>
+    <div class="footer-logo-rule"></div>
+    <span class="footer-logo-sub">Atelier</span>
+  </div>
+  <div class="footer-copy">© 2025 De Novo. All rights reserved.</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 70);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
